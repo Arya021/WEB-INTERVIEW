@@ -1,0 +1,187 @@
+/* ============================================================
+   YAKIN — Design tokens warna
+   Dihasilkan dari palet logo (OKLCH, kontras diverifikasi WCAG 2.1 AA).
+   Dokumentasi & aturan pemakaian: docs/COLOR_SYSTEM.md
+   Pakai: <html data-theme="light|dark"> (default ikut preferensi OS).
+   ============================================================ */
+
+:root {
+  /* ---------- Skala primitif (jangan dipakai langsung di komponen; pakai token semantik) ---------- */
+  --navy-50: #F3F7FF; --navy-100: #E4EDFF; --navy-200: #CED9EF; --navy-300: #AEBBD5; --navy-400: #8292B2; --navy-500: #5C6F93; --navy-600: #3F5279; --navy-700: #283C65; --navy-800: #1A2E59; --navy-900: #0B1E4A; --navy-950: #030F32;
+  --blue-50: #F2F7FF; --blue-100: #E2EEFF; --blue-200: #C4DDFE; --blue-300: #99C4FD; --blue-400: #63A6FE; --blue-500: #338BF8; --blue-600: #1B6CCD; --blue-700: #0152A7; --blue-800: #023E7F; --blue-900: #00295B;
+  --cyan-50: #EEF9FF; --cyan-100: #DAF1FF; --cyan-200: #B4E2FE; --cyan-300: #71CDFF; --cyan-400: #25B9FA; --cyan-500: #0594CC; --cyan-600: #0178A6; --cyan-700: #035D81; --cyan-800: #014662; --cyan-900: #003045;
+  --indigo-50: #F4F6FF; --indigo-100: #E6ECFF; --indigo-200: #CEDAFE; --indigo-300: #ABBEFE; --indigo-400: #869EFC; --indigo-500: #5469F7; --indigo-600: #4A5CE1; --indigo-700: #3643B8; --indigo-800: #262E95; --indigo-900: #181973;
+  --violet-50: #F5F6FF; --violet-100: #E9EBFE; --violet-200: #D3D8FE; --violet-300: #B4BBFD; --violet-400: #9399FD; --violet-500: #7271F8; --violet-600: #5D5BD4; --violet-700: #4742AE; --violet-800: #342D8C; --violet-900: #23186C;
+  --purple-50: #F8F5FF; --purple-100: #EFE9FF; --purple-200: #DFD3FE; --purple-300: #C9B2FE; --purple-400: #B28AFF; --purple-500: #A06BF9; --purple-600: #7E4DCA; --purple-700: #6336A5; --purple-800: #4C2185; --purple-900: #360A67;
+  --success-50: #ECFBF5; --success-100: #DCF3EA; --success-200: #BDE5D6; --success-300: #90D1B9; --success-400: #5AB99A; --success-500: #14A37F; --success-600: #0F8265; --success-700: #06654D; --success-800: #004C39; --success-900: #003427;
+  --warning-50: #FFF5E9; --warning-100: #FFE9CF; --warning-200: #FDD39D; --warning-300: #F2A93B; --warning-400: #D99528; --warning-500: #B97A05; --warning-600: #966200; --warning-700: #754B01; --warning-800: #593800; --warning-900: #3E2500;
+  --error-50: #FFF4F4; --error-100: #FFE6E7; --error-200: #FFCCCF; --error-300: #FDA5AC; --error-400: #E8697A; --error-500: #D45C6D; --error-600: #B14555; --error-700: #8F2E3F; --error-800: #711A2C; --error-900: #55041A;
+
+  /* ---------- Gradien ---------- */
+  --gradient-brand: linear-gradient(170deg, #25B9FA 0%, #338BF8 33%, #5469F7 67%, #A06BF9 100%); /* logo — dekoratif & angka besar di dark mode */
+  --gradient-cta: linear-gradient(170deg, #1B6CCD 0%, #4A5CE1 50%, #7E4DCA 100%); /* CTA & teks gradien di atas latar terang (teks putih ≥ 5.16:1) */
+  --gradient-cta-dark: linear-gradient(170deg, #71CDFF 0%, #63A6FE 33%, #869EFC 67%, #B28AFF 100%); /* CTA di dark mode (teks navy-950 ≥ 7.13:1) */
+  --gradient-ai-soft: linear-gradient(170deg, #EEF9FF 0%, #F5F6FF 55%, #F8F5FF 100%); /* latar lembut elemen AI */
+
+  /* ---------- Rasio & bentuk ---------- */
+  --radius-sm: 8px; --radius: 14px; --radius-lg: 20px; --radius-pill: 999px;
+}
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #FEFEFE;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F3F7FF;
+  --color-surface-raised: #FFFFFF;
+  --color-surface-ai: #F5F6FF;
+  --color-surface-inverse: #0B1E4A;
+  --color-border-subtle: #E4EDFF;
+  --color-border: #CED9EF;
+  --color-border-strong: #8292B2;
+  --color-text: #0B1E4A;
+  --color-text-secondary: #3F5279;
+  --color-text-tertiary: #5C6F93;
+  --color-text-disabled: #AEBBD5;
+  --color-text-inverse: #FFFFFF;
+  --color-primary: #1B6CCD;
+  --color-primary-hover: #0152A7;
+  --color-primary-subtle: #F2F7FF;
+  --color-primary-text: #0152A7;
+  --color-secondary: #0B1E4A;
+  --color-accent: #7271F8;
+  --color-accent-text: #4742AE;
+  --color-success: #0F8265;
+  --color-success-text: #06654D;
+  --color-success-subtle: #ECFBF5;
+  --color-success-border: #BDE5D6;
+  --color-warning: #F2A93B;
+  --color-warning-text: #754B01;
+  --color-warning-subtle: #FFF5E9;
+  --color-warning-border: #FDD39D;
+  --color-error: #E8697A;
+  --color-error-text: #8F2E3F;
+  --color-error-subtle: #FFF4F4;
+  --color-error-border: #FFCCCF;
+  --color-error-solid: #B14555;
+  --color-info: #338BF8;
+  --color-info-text: #0152A7;
+  --color-info-subtle: #F2F7FF;
+  --color-info-border: #C4DDFE;
+  --color-focus-ring: #338BF8;
+  --color-on-primary: #FFFFFF;
+  --gradient-cta-active: var(--gradient-cta);
+  --color-on-gradient: #FFFFFF;
+  --color-warning-icon: #B97A05; /* warning-300 hanya 2.00:1 di atas putih */
+  --color-rec: #D45C6D;
+  --color-progress-track: #E4EDFF;
+  --gradient-progress: var(--gradient-cta);
+  --shadow-card: 0 1px 2px rgba(11, 30, 74, 0.06), 0 4px 16px rgba(11, 30, 74, 0.06);
+  --shadow-glow-ai: 0 0 0 4px #E9EBFE;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #030F32;
+  --color-surface: #0B1E4A;
+  --color-surface-subtle: #1A2E59;
+  --color-surface-raised: #1A2E59;
+  --color-surface-ai: #192A62;
+  --color-surface-inverse: #F3F7FF;
+  --color-border-subtle: #1A2E59;
+  --color-border: #283C65;
+  --color-border-strong: #5C6F93;
+  --color-text: #F3F7FF;
+  --color-text-secondary: #AEBBD5;
+  --color-text-tertiary: #8D9CBB;
+  --color-text-disabled: #3F5279;
+  --color-text-inverse: #0B1E4A;
+  --color-primary: #63A6FE;
+  --color-primary-hover: #99C4FD;
+  --color-primary-subtle: #112F66;
+  --color-primary-text: #99C4FD;
+  --color-secondary: #F3F7FF;
+  --color-accent: #9399FD;
+  --color-accent-text: #B4BBFD;
+  --color-success: #5AB99A;
+  --color-success-text: #90D1B9;
+  --color-success-subtle: #0C3352;
+  --color-success-border: #0F535F;
+  --color-warning: #F2A93B;
+  --color-warning-text: #FDD39D;
+  --color-warning-subtle: #2B3148;
+  --color-warning-border: #675644;
+  --color-error: #FDA5AC;
+  --color-error-text: #FFCCCF;
+  --color-error-subtle: #2E2A52;
+  --color-error-border: #633C5D;
+  --color-error-solid: #E8697A;
+  --color-info: #63A6FE;
+  --color-info-text: #99C4FD;
+  --color-info-subtle: #112F66;
+  --color-info-border: #1B4A90;
+  --color-focus-ring: #99C4FD;
+  --color-on-primary: #030F32;
+  --gradient-cta-active: var(--gradient-cta-dark);
+  --color-on-gradient: #030F32;
+  --color-warning-icon: #F2A93B;
+  --color-rec: #FDA5AC;
+  --color-progress-track: #1A2E59;
+  --gradient-progress: var(--gradient-brand);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+  --shadow-glow-ai: 0 0 0 4px rgba(114, 113, 248, 0.28);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-bg: #030F32;
+    --color-surface: #0B1E4A;
+    --color-surface-subtle: #1A2E59;
+    --color-surface-raised: #1A2E59;
+    --color-surface-ai: #192A62;
+    --color-surface-inverse: #F3F7FF;
+    --color-border-subtle: #1A2E59;
+    --color-border: #283C65;
+    --color-border-strong: #5C6F93;
+    --color-text: #F3F7FF;
+    --color-text-secondary: #AEBBD5;
+    --color-text-tertiary: #8D9CBB;
+    --color-text-disabled: #3F5279;
+    --color-text-inverse: #0B1E4A;
+    --color-primary: #63A6FE;
+    --color-primary-hover: #99C4FD;
+    --color-primary-subtle: #112F66;
+    --color-primary-text: #99C4FD;
+    --color-secondary: #F3F7FF;
+    --color-accent: #9399FD;
+    --color-accent-text: #B4BBFD;
+    --color-success: #5AB99A;
+    --color-success-text: #90D1B9;
+    --color-success-subtle: #0C3352;
+    --color-success-border: #0F535F;
+    --color-warning: #F2A93B;
+    --color-warning-text: #FDD39D;
+    --color-warning-subtle: #2B3148;
+    --color-warning-border: #675644;
+    --color-error: #FDA5AC;
+    --color-error-text: #FFCCCF;
+    --color-error-subtle: #2E2A52;
+    --color-error-border: #633C5D;
+    --color-error-solid: #E8697A;
+    --color-info: #63A6FE;
+    --color-info-text: #99C4FD;
+    --color-info-subtle: #112F66;
+    --color-info-border: #1B4A90;
+    --color-focus-ring: #99C4FD;
+    --color-on-primary: #030F32;
+    --gradient-cta-active: var(--gradient-cta-dark);
+    --color-on-gradient: #030F32;
+    --color-warning-icon: #F2A93B;
+    --color-rec: #FDA5AC;
+    --color-progress-track: #1A2E59;
+    --gradient-progress: var(--gradient-brand);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+    --shadow-glow-ai: 0 0 0 4px rgba(114, 113, 248, 0.28);
+  }
+}

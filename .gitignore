@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+public/pdf.worker.min.mjs
+
+# Konfigurasi lokal Claude Code
+.claude/
